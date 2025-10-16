@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, NEHA!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400;500&display=swap');
+
+        :root{
+            --bg-1: #ff9a9e;
+            --bg-2: #fecfef;
+            --accent: #d6336c;
+            --muted: #5b5560;
+            --card-bg: rgba(255,255,255,0.9);
+            --max-width: 920px;
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%;}
+        body{
+            margin:0;
+            font-family: Roboto, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial;
+            background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+            color: #222;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:28px;
+        }
+
+        .app{
+            width:100%;
+            max-width:var(--max-width);
+            min-height:520px;
+            background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.75), transparent 20%), var(--card-bg);
+            border-radius:20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            overflow:hidden;
+            position:relative;
+            display:grid;
+            grid-template-columns: 1fr 360px;
+        }
+
+        /* Left content area (pages) */
+        .content{
+            padding:44px 38px;
+        }
+
+        header.main-head{
+            display:flex;
+            align-items:center;
+            gap:18px;
+        }
+        .logo-sq{
+            width:56px;height:56px;border-radius:12px;overflow:hidden;flex:0 0 56px; background:linear-gradient(135deg,#ffd1e6,#ff7aa2);
+            display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:20px;
+        }
+        h1.title{font-family:'Dancing Script',cursive;font-size:36px;margin:0;color:var(--accent)}
+        p.lead{color:var(--muted);margin-top:6px}
+
+        /* Sections (pages) */
+        section.page{display:none}
+        section.page.active{display:block}
+
+        .page-inner{margin-top:28px}
+        .card{background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88)); padding:26px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+
+        .btn{
+            display:inline-block;padding:12px 18px;border-radius:999px;background:var(--accent);color:white;text-decoration:none;font-weight:600;box-shadow:0 8px 18px rgba(214,51,108,0.16);transition:transform .18s ease,box-shadow .18s ease
+        }
+        .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(214,51,108,0.12)}
+
+        /* Right side (image / nav) */
+        .side{
+            background: linear-gradient(180deg, rgba(214,51,108,0.06), rgba(255,255,255,0.02));
+            padding:28px;
+            border-left:1px solid rgba(0,0,0,0.04);
+            display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center
+        }
+        .portrait{
+            width:220px;height:220px;border-radius:140px;overflow:hidden; background:linear-gradient(135deg,#ffe6f0,#ffd9ea);display:flex;align-items:center;justify-content:center;font-size:92px;color:#fff;box-shadow:0 12px 30px rgba(214,51,108,0.12)
+        }
+        .side-nav{display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px}
+        .side-nav a{display:flex;align-items:center;justify-content:center;padding:10px;border-radius:12px;text-decoration:none;color:var(--accent);background:rgba(214,51,108,0.06);font-weight:600}
+        .side-nav a.active{background:linear-gradient(90deg,#ffd1e6,#ff9ab8);color:#8b0534}
+
+        /* Hearts background */
+        .hearts{position:absolute;inset:0;pointer-events:none}
+        .heart{position:absolute;font-size:20px;color:#ff7a85;opacity:0;animation:floatUp 10s linear infinite}
+        @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-120vh) rotate(540deg);opacity:0}}
+
+        /* Small helpers */
+        .muted{color:var(--muted)}
+        .signature{font-family:'Dancing Script',cursive;font-size:20px;color:#8b0534}
+
+        /* Responsive */
+        @media (max-width:1000px){
+            .app{grid-template-columns:1fr 300px}
+            .portrait{width:180px;height:180px}
+        }
+        @media (max-width:800px){
+            body{padding:18px}
+            .app{grid-template-columns:1fr;min-height:680px}
+            .side{order:2;padding:18px;border-left:0;border-top:1px solid rgba(0,0,0,0.04)}
+            .content{padding:24px}
+            h1.title{font-size:34px}
+        }
+        @media (max-width:420px){
+            .page-inner{margin-top:18px}
+            h1.title{font-size:28px}
+            .portrait{width:140px;height:140px}
+            .logo-sq{width:44px;height:44px;font-size:18px}
+            .app{padding:12px}
+        }
+    </style>
+</head>
+<body>
+    <div class="app" role="application">
+
+        <div class="content">
+            <header class="main-head">
+                <div class="logo-sq">N</div>
+                <div>
+                    <h1 class="title">Happy Birthday, NEHA!</h1>
+                    <p class="lead">A little trip down our memory lane — made just for you.</p>
+                </div>
+            </header>
+
+            <main>
+                <div class="page-inner">
+
+                    <section id="page1" class="page active" aria-labelledby="p1-title">
+                        <div class="card">
+                            <h2 id="p1-title">Our Story Begins</h2>
+                            <p class="muted">Do you remember our first date? The nervous smiles, the bench, and that silly ice-cream moment? I do — like it was yesterday.</p>
+                            <p>I was so nervous, but the moment I saw you everything felt right. You were so beautiful and I felt lucky to be with you.</p>
+                            <div style="margin-top:18px">
+                                <a href="#" class="btn" data-target="page2">Let's Begin Our Story →</a>
+                                <a href="#" class="btn secondary" data-target="page4">Read A Note</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="page2" class="page" aria-labelledby="p2-title">
+                        <div class="card">
+                            <h2 id="p2-title">That First Kiss</h2>
+                            <p class="muted">Do you recall how time stood still? That first kiss felt like a movie scene — and it still gives me butterflies.</p>
+                            <p>I still remember the gentle touch, and that warm smile you gave me afterwards.</p>
+                            <div style="margin-top:18px">
+                                <a href="#" class="btn" data-target="page3">Remember This Feeling →</a>
+                                <a href="#" class="btn secondary" data-target="page1">Back</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="page3" class="page" aria-labelledby="p3-title">
+                        <div class="card">
+                            <h2 id="p3-title">Secret Glances</h2>
+                            <p class="muted">During dance practice I would sneak glances — your smile was my favorite view.</p>
+                            <p>I couldn't focus on steps because I was busy watching you move — you had no idea.</p>
+                            <div style="margin-top:18px">
+                                <a href="#" class="btn" data-target="page4">One Last Thing →</a>
+                                <a href="#" class="btn secondary" data-target="page2">Back</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="page4" class="page" aria-labelledby="p4-title">
+                        <div class="card">
+                            <h2 id="p4-title">My Love for You</h2>
+                            <p class="muted">Before I say anything else, I want to say I'm sorry for last night. I was quiet because I felt I hadn't done enough yet — you deserve the world.</p>
+                            <p>But please know you are my everything. I love you more than words can say. Happy Birthday, my love.</p>
+                            <p class="signature">With all my love,<br>Umaah umaah (Parth)</p>
+                            <div style="margin-top:18px">
+                                <a href="#" class="btn" data-target="page1">Back to Start</a>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+
+        </div>
+
+        <aside class="side" aria-label="Extras">
+            <div class="portrait">💖</div>
+            <nav class="side-nav" role="navigation" aria-label="Pages">
+                <a href="#" class="active" data-target="page1">Start</a>
+                <a href="#" data-target="page2">Kiss</a>
+                <a href="#" data-target="page3">Glances</a>
+                <a href="#" data-target="page4">Love</a>
+            </nav>
+
+            <div style="font-size:13px;color:var(--muted);text-align:center">Tap the buttons to move between pages — no extra files required.</div>
+        </aside>
+
+        <div class="hearts" aria-hidden="true">
+            <div class="heart" style="left:6%;animation-delay:0s;">❤</div>
+            <div class="heart" style="left:18%;animation-delay:1s;">💖</div>
+            <div class="heart" style="left:30%;animation-delay:2s;">❤</div>
+            <div class="heart" style="left:42%;animation-delay:0.6s;">💖</div>
+            <div class="heart" style="left:54%;animation-delay:1.6s;">❤</div>
+            <div class="heart" style="left:66%;animation-delay:0.8s;">💖</div>
+            <div class="heart" style="left:78%;animation-delay:2.8s;">❤</div>
+            <div class="heart" style="left:88%;animation-delay:1.2s;">💖</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Navigation between sections (single-file pages)
+        document.addEventListener('DOMContentLoaded', function(){
+            const links = document.querySelectorAll('[data-target]');
+            const pages = document.querySelectorAll('section.page');
+            const sideLinks = document.querySelectorAll('.side-nav a');
+
+            function showPage(id, push=true){
+                pages.forEach(p=>p.classList.toggle('active', p.id===id));
+                sideLinks.forEach(a=>a.classList.toggle('active', a.dataset.target===id));
+                if(push) history.pushState({page:id}, '', '#'+id);
+            }
+
+            links.forEach(l=>{
+                l.addEventListener('click', (e)=>{
+                    e.preventDefault();
+                    const target = l.dataset.target;
+                    showPage(target);
+                });
+            });
+
+            window.addEventListener('popstate', (e)=>{
+                const page = (e.state && e.state.page) || location.hash.replace('#','') || 'page1';
+                showPage(page,false);
+            });
+
+            // Init from hash
+            const start = location.hash.replace('#','') || 'page1';
+            showPage(start,false);
+
+        });
+    </script>
+</body>
+</html>
